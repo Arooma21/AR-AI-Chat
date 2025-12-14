@@ -1,0 +1,26 @@
+<odoo>
+  <data>
+
+    <!-- ✅ Root App Menu WITH ICON -->
+    <menuitem id="menu_ar_ai_chat_root"
+              name="AR AI Chat"
+              sequence="90"
+              web_icon="ar_ai_chat,static/description/icon.png" />
+
+    <!-- ✅ Client Action -->
+    <record id="action_ar_ai_chat" model="ir.actions.client">
+      <field name="name">AR AI Chat</field>
+      <field name="type">ir.actions.client</field>
+      <field name="tag">ar_ai_chat.client</field>
+      <field name="target">main</field>
+    </record>
+
+    <!-- ✅ Submenu that opens the chat -->
+    <menuitem id="menu_ar_ai_chat_open"
+              name="Open Chat"
+              parent="menu_ar_ai_chat_root"
+              action="action_ar_ai_chat"
+              sequence="1" />
+
+  </data>
+</odoo>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+  <t t-name="ar_ai_chat.Panel">
+    <div class="ar-chat">
+      <!-- Header with bot avatar -->
+      <div class="ar-chat__header">
+        <img src="/ar_ai_chat/static/img/bot.png" class="ar-chat__header-avatar"/>
+        <div class="ar-chat__title">AR AI Chat</div>
+        <div class="ar-chat__status">
+          <span t-if="state.sending" class="badge badge-primary">Thinking…</span>
+          <span t-elif="state.error" class="badge badge-danger">Error</span>
+          <span t-else="" class="badge badge-success">Ready</span>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div class="ar-chat__body" t-ref="scroll">
+        <t t-foreach="state.history" t-as="m" t-key="m.id">
+          <!-- Assistant message (with avatar) -->
+          <div t-if="m.role === 'assistant'" class="msg msg--assistant">
+            <img src="/ar_ai_chat/static/img/bot.png" class="msg__avatar"/>
+            <div class="msg__bubble">
+              <t t-esc="m.text"/>
+              <button class="msg__copy" t-on-click="copy(m.text)" title="Copy">
+                <i class="fa fa-copy"/>
+              </button>
+            </div>
+            <div class="msg__meta">
+              <span t-esc="m.meta || ''"/>
+            </div>
+          </div>
+
+          <!-- User message -->
+          <div t-elif="m.role === 'user'" class="msg msg--user">
+            <div class="msg__bubble">
+              <t t-esc="m.text"/>
+            </div>
+            <div class="msg__meta"/>
+          </div>
+        </t>
+
+        <!-- Typing indicator (assistant) -->
+        <div t-if="state.sending" class="msg msg--assistant">
+          <img src="/ar_ai_chat/static/img/bot.png" class="msg__avatar"/>
+          <div class="msg__bubble is-typing">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer / input -->
+      <div class="ar-chat__footer">
+        <textarea
+          t-model="state.input"
+          class="ar-chat__input"
+          placeholder="Ask: Top 5 in 31–60? Total due for Baker?"
+          t-att-disabled="state.sending"
+          t-on-keydown="onKeyDown"
+        />
+        <button class="btn btn-primary" t-on-click="send" t-att-disabled="state.sending || !state.input.trim()">
+          <i class="fa fa-paper-plane"/> Send
+        </button>
+      </div>
+    </div>
+  </t>
+
+</templates>
